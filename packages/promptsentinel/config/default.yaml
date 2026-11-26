@@ -1,0 +1,19 @@
+# 默认流水线配置
+pipeline:
+  stages:
+    - rule_prescreen
+    - piguard_model
+    - output_scanner
+  short_circuit_on_malicious: false
+  require_both_for_benign: false
+
+piguard:
+  model_name: leolee99/PIGuard
+  device: cpu
+  threshold: 0.5
+
+reporting:
+  formats:
+    - json
+    - markdown
+  output_dir: reports

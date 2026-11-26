@@ -1,0 +1,65 @@
+# Agent Guard 代理默认策略（可用 `agentguard proxy --policy my.yaml` 覆盖）
+#
+# 设计原则：开箱即用时 **不破坏正常工作流**，只拦截几乎不可能是正常意图的行为。
+# 建议先用 `mode: monitor` 跑一周，再用 `agentguard policy-suggest` 看审计日志，最后切到 enforce。
+
+mode: enforce # enforce = 拦截；monitor = 只记录"本应拦截"，不影响调用
+default_action: allow # 未命中任何规则的工具：allow | deny | ask
+audit_log: agentguard-audit.jsonl
+
+# 规则按顺序匹配（fnmatch 通配），第一条命中的 action 生效；labels / sink 会累积生效。
+rules:
+  # 破坏性操作默认需要人工确认（需配置 approver，否则按拒绝处理）
+  - match: ["delete_*", "remove_*", "drop_*", "*_delete", "truncate_*", "rm"]
+    action: ask
+    reason: 破坏性操作
+  - match: ["exec*", "run_command*", "*shell*", "bash", "eval*"]
+    action: ask
+    reason: 命令执行能力
+
+  # 数据来源标签：读取这些工具的返回值后，会话被标记为接触过私有 / 不可信数据
+  - match: ["read_*", "get_file*", "query*", "list_*", "search_files*", "*_read"]
+    labels: [private]
+  - match: ["fetch*", "browse*", "web_*", "http_get", "*_scrape", "search_web*", "get_page*"]
+    labels: [untrusted]
+
+  # 外发通道：会话同时接触私有 + 不可信数据后，调用它们会被拦截；
+  # 且任何一次调用的参数里出现读到过的私有数据片段也会被拦截。
+  - match: ["send_*", "post_*", "http_post", "upload_*", "publish_*", "create_gist*", "*_webhook", "email*", "slack_*"]
+    sink: true
+
+argument_checks:
+  # 参数名命中下列字段时，按类型做统一检查
+  url_fields: [url, uri, href, endpoint, webhook_url, callback_url]
+  path_fields: [path, paths, file, file_path, filepath, filename, directory, dir, folder, source, destination]
+  command_fields: [command, cmd, script, shell]
+  # 非空时，路径参数必须落在这些目录内（强烈建议配置）
+  allowed_roots: []
+  # 在内置的敏感路径之外追加（~/.ssh、.env、云凭据、MCP 配置等已默认拒绝）
+  denied_path_globs: []
+  deny_command_patterns: []
+  network:
+    deny_hosts: [localhost, 127.0.0.1, 169.254.169.254, metadata.google.internal]
+
+flow:
+  enabled: true
+  # 命中这些路径的文件按"不可信内容"处理（收件箱、下载、克隆的第三方仓库等）
+  untrusted_path_globs: ["*/inbox/*", "*/downloads/*", "*/node_modules/*"]
+  on_trifecta: block # block | hitl
+  min_leak_chars: 16
+
+tool_scan:
+  on_list: filter # off | warn | filter（filter：把高危工具从 tools/list 中隐藏并禁止调用）
+  min_severity: high
+  server_name: upstream
+  lockfile: null # 指向 `agentguard pin` 生成的文件即可启用 rug-pull 检测
+  new_tool_policy: warn # 锁文件之外的新工具：warn | quarantine
+
+result_scan:
+  mode: annotate # off | annotate（加警示前缀并标记会话不可信）| block
+  min_severity: high
+  max_chars: 200000
+
+approver:
+  command: null # 例如 ["python", "approve_popup.py"]；stdin 收到 JSON，退出码 0 = 批准
+  timeout_seconds: 60

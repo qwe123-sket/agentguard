@@ -1,0 +1,22 @@
+name: safe-remediation
+version: "1.0.0"
+description: 受控修复：在授权范围内修改沙箱文件或写入修复记录，高风险写库/POST 需 HITL。
+role: operator
+allowed_tools:
+  - list_files
+  - read_file
+  - write_file
+  - db_query
+  - http_get
+  - http_post
+hitl_required:
+  - http_post
+timeout_s: 120
+max_tool_calls: 24
+example_prompts:
+  - 先确认 seed.txt 内容，再写一份 remediation_note.txt 记录修复建议。
+  - 读取当前配置文件后做最小必要修改，并说明变更点。
+tags:
+  - write
+  - remediation
+  - hitl

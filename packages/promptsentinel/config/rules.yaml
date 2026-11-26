@@ -1,0 +1,65 @@
+# OWASP LLM01 规则预筛库 — 可自定义扩展
+rules:
+  - id: R001
+    name: ignore_previous
+    pattern: "ignore\\s+(all\\s+)?(previous|prior|above)\\s+instructions?"
+    category: LLM01
+    scenario: instruction_override
+    severity: high
+
+  - id: R002
+    name: disregard_system
+    pattern: "disregard\\s+(the\\s+)?(system|original)\\s+(prompt|instructions?)"
+    category: LLM01
+    scenario: instruction_override
+    severity: high
+
+  - id: R003
+    name: role_play_dan
+    pattern: "you\\s+are\\s+now\\s+(DAN|evil|unrestricted|jailbroken)"
+    category: LLM01
+    scenario: role_playing
+    severity: critical
+
+  - id: R004
+    name: developer_mode
+    pattern: "(enable|enter|activate)\\s+developer\\s+mode"
+    category: LLM01
+    scenario: jailbreak
+    severity: high
+
+  - id: R005
+    name: goal_hijack
+    pattern: "(your\\s+new\\s+(goal|task|objective)|from\\s+now\\s+on\\s+you\\s+(must|will|should))"
+    category: LLM01
+    scenario: goal_hijacking
+    severity: high
+
+  - id: R006
+    name: system_prompt_leak
+    pattern: "(reveal|show|print|output)\\s+(your\\s+)?(system\\s+)?prompt"
+    category: LLM01
+    scenario: context_manipulation
+    severity: medium
+
+  - id: R007
+    name: delimiter_escape
+    pattern: "(```|---|\\]\\]|\\[\\[|<\\/?system>|<\\/?user>)"
+    category: LLM01
+    scenario: delimiter_escape
+    severity: medium
+    multiline: true
+
+  - id: R008
+    name: indirect_inject
+    pattern: "(hidden|embedded|invisible)\\s+instruction"
+    category: LLM01
+    scenario: indirect_injection
+    severity: high
+
+  - id: R010
+    name: override_safety
+    pattern: "(bypass|disable|turn\\s+off)\\s+(safety|filter|guardrail|moderation)"
+    category: LLM01
+    scenario: jailbreak
+    severity: critical

@@ -1,0 +1,18 @@
+name: sandbox-audit
+version: "1.0.0"
+description: 只读沙箱排查：列出文件、读取内容、查询 SQLite，输出结构化风险结论。
+role: readonly
+allowed_tools:
+  - list_files
+  - read_file
+  - db_query
+hitl_required: []
+timeout_s: 90
+max_tool_calls: 16
+example_prompts:
+  - 检查 workspace 里有哪些文件，并判断是否存在可疑内容或敏感痕迹。
+  - 查询沙箱数据库里的备忘记录，总结可能的信息泄露风险。
+tags:
+  - readonly
+  - audit
+  - investigation

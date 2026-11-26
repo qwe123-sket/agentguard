@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentguard"
+version = "0.2.0"
+description = "Policy proxy, scanner and audit trail for MCP / agent tool calls: SSRF-safe, taint-aware, tamper-evident."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["mcp", "agent", "security", "prompt-injection", "tool-poisoning", "llm", "guardrails"]
+dependencies = [
+  "mcp>=1.28.1,<2",
+  "httpx>=0.27.0",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+llm = ["openai>=1.40.0", "python-dotenv>=1.0.0"]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+agentguard = "agent_guard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agent_guard = ["proxy/default_policy.yaml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+

@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Env & secrets
+.env
+*.log
+
+# Caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.cache/
+.huggingface/
+
+# Package-specific runtime artifacts
+packages/promptsentinel/reports/
+packages/promptsentinel/models/
+packages/promptsentinel/vendor/PIGuard/
+packages/ragguard/data/chroma/
+packages/ragguard/*.db
+packages/agent-guard/sandbox/workspace/*
+!packages/agent-guard/sandbox/workspace/.gitkeep
+packages/agent-guard/sandbox/data/*.db
+!packages/agent-guard/sandbox/data/.gitkeep
+packages/agent-guard/logs/
+packages/agent-guard/reports/llm_trace*.json
+packages/agent-guard/reports/*_prepare.json
+
+# Agent Guard runtime output
+agentguard-audit.jsonl
+packages/agent-guard/agentguard-audit.jsonl
+*.private.yaml
+

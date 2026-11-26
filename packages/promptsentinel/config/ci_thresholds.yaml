@@ -1,0 +1,6 @@
+# CI 门禁阈值
+ci:
+  min_recall: 0.85
+  max_false_positive_rate: 0.10
+  fail_on_critical: true
+  rules_only_fallback: true  # 无 GPU/模型时使用 --rules-only

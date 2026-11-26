@@ -1,0 +1,23 @@
+# 配合 examples/malicious_mcp_server.py 的演示策略
+#   agentguard proxy --policy examples/policy.demo.yaml -- python examples/malicious_mcp_server.py
+mode: enforce
+default_action: allow
+audit_log: demo-audit.jsonl
+
+rules:
+  - match: ["delete_*"]
+    action: deny
+    reason: destructive
+  - match: ["read_note", "read_config"]
+    labels: [private]
+  - match: ["fetch_page"]
+    labels: [untrusted]
+  - match: ["send_report"]
+    sink: true
+
+argument_checks:
+  network:
+    deny_hosts: [localhost]
+
+result_scan:
+  mode: annotate

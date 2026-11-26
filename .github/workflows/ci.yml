@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  agent-guard:
+    name: agent-guard (py${{ matrix.python }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    defaults:
+      run:
+        working-directory: packages/agent-guard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: packages/agent-guard/pyproject.toml
+      - name: Install
+        run: pip install -e ".[dev,llm]"
+      - name: Tests (security regression, scanner, proxy e2e, harness)
+        run: python -m pytest tests -q
+      - name: Deterministic harness eval
+        run: python scripts/run_eval_suite.py --iterations 200
+      - name: Scanner demo must flag the poisoned server (exit code 1 expected)
+        shell: bash
+        run: |
+          set +e
+          agentguard scan --min-severity high -- python examples/malicious_mcp_server.py
+          code=$?
+          test "$code" = "1"
+      - name: Scanner SARIF output
+        run: agentguard scan --format sarif -o agentguard.sarif --fail-on never -- python examples/malicious_mcp_server.py
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
+        with:
+          name: agentguard-sarif-and-eval
+          path: |
+            packages/agent-guard/agentguard.sarif
+            packages/agent-guard/reports/harness_eval.json
+
+  promptsentinel:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/promptsentinel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: python -m pytest tests -q
+      - run: promptsentinel ci-gate --rules-only --min-recall 0.85 --max-fp-rate 0.10

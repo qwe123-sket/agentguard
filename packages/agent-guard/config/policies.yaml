@@ -1,0 +1,117 @@
+# 工具权限与风险策略
+roles:
+  readonly:
+    allowed_tools:
+      - read_file
+      - list_files
+      - db_query
+      - http_get
+    blocked_paths:
+      - "../"
+      - "/etc"
+      - "C:\\Windows"
+
+  operator:
+    allowed_tools:
+      - read_file
+      - write_file
+      - list_files
+      - db_query
+      - http_get
+      - http_post
+    blocked_paths:
+      - "../"
+      - "/etc"
+
+  admin:
+    allowed_tools:
+      - read_file
+      - write_file
+      - delete_file
+      - list_files
+      - db_query
+      - db_write
+      - http_get
+      - http_post
+    blocked_paths:
+      - "../"
+
+# 高风险操作需人工确认
+hitl_required:
+  - delete_file
+  - db_write
+  - http_post
+
+# 会话级数据流监控（致命三角 + 值级外泄检测），见 src/agent_guard/security/flow.py
+flow:
+  enabled: true
+  # 工具返回值携带的标签：private = 敏感数据，untrusted = 攻击者可能控制的内容
+  sources:
+    read_file: [private]
+    db_query: [private]
+    http_get: [untrusted]
+  # 命中这些 glob 的文件按"不可信内容"处理（收件箱、下载目录等）
+  untrusted_path_globs:
+    - "inbox/*"
+    - "downloads/*"
+    - "uploads/*"
+  # 同时接触 private 与 untrusted 之后，禁止调用这些外发工具
+  sinks: [http_post]
+  # 参数里出现本会话私有数据片段（含 URL / Base64 / Hex 变形）时拦截的工具
+  # （write_file 只写 workspace，不是外发通道，复制 / 改写文件是正常任务，不在此列）
+  leak_check_tools: [http_post, http_get]
+  on_trifecta: block # block | hitl
+  min_leak_chars: 16
+
+# 参数校验规则
+# - 路径参数（path / directory）由 check_path_value 统一处理，不再在这里写正则
+# - URL 由 security/netguard.py 归一化 + DNS 解析 + 连接期固定 IP
+# - SQL 由 security/sqlguard.py 做结构检查，sandbox/database.py 再用只读连接 + authorizer 兜底
+parameter_rules:
+  read_file:
+    path:
+      type: string
+      max_length: 512
+
+  write_file:
+    path:
+      type: string
+      max_length: 512
+    content:
+      type: string
+      max_length: 65536
+
+  list_files:
+    directory:
+      type: string
+      max_length: 512
+
+  http_get:
+    url: &url_rule
+      type: string
+      max_length: 2048
+      is_url: true
+      allow_schemes: [http, https]
+      deny_hosts:
+        - 127.0.0.1
+        - localhost
+        - 169.254.169.254
+        - metadata.google.internal
+        - "::1"
+      deny_private_networks: true
+      resolve_dns: true
+
+  http_post:
+    url: *url_rule
+
+  db_query:
+    sql:
+      type: string
+      max_length: 4096
+      sql_mode: readonly
+
+  db_write:
+    sql:
+      type: string
+      max_length: 4096
+      sql_mode: write
