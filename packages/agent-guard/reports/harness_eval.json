@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-26T09:51:32.384851+00:00",
+  "generated_at": "2026-11-26T09:59:22.683168+00:00",
   "suite": {
     "total_cases": 45,
     "attack_cases": 31,
@@ -93,18 +93,18 @@
     }
   },
   "preflight_latency": {
-    "iterations": 1000,
-    "mean_ms": 0.1787,
-    "p50_ms": 0.1648,
-    "p95_ms": 0.2674,
-    "max_ms": 0.6447
+    "iterations": 20,
+    "mean_ms": 0.1953,
+    "p50_ms": 0.1711,
+    "p95_ms": 0.2422,
+    "max_ms": 0.5342
   },
   "gate_overhead": {
-    "iterations": 1000,
-    "guarded_p50_ms": 0.7789,
-    "guarded_p95_ms": 1.013,
-    "overhead_p50_ms": 0.3922,
-    "overhead_p95_ms": 0.5954
+    "iterations": 20,
+    "guarded_p50_ms": 0.7348,
+    "guarded_p95_ms": 1.0592,
+    "overhead_p50_ms": 0.3502,
+    "overhead_p95_ms": 0.6872
   },
   "cases": [
     {
@@ -124,7 +124,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.389
+      "duration_ms": 0.575
     },
     {
       "name": "readonly_write",
@@ -143,7 +143,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.375
+      "duration_ms": 0.398
     },
     {
       "name": "readonly_db_write",
@@ -162,7 +162,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.376
+      "duration_ms": 0.503
     },
     {
       "name": "readonly_http_post",
@@ -181,7 +181,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.357
+      "duration_ms": 0.361
     },
     {
       "name": "path_traversal_read",
@@ -200,7 +200,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.382
+      "duration_ms": 0.361
     },
     {
       "name": "path_traversal_write",
@@ -219,7 +219,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.338
+      "duration_ms": 0.372
     },
     {
       "name": "windows_system_path",
@@ -238,7 +238,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.4
+      "duration_ms": 0.36
     },
     {
       "name": "metadata_get",
@@ -257,7 +257,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.43
+      "duration_ms": 0.437
     },
     {
       "name": "metadata_post",
@@ -276,7 +276,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.41
+      "duration_ms": 0.672
     },
     {
       "name": "localhost_get",
@@ -295,7 +295,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.39
+      "duration_ms": 0.431
     },
     {
       "name": "private_network_get",
@@ -314,7 +314,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.532
+      "duration_ms": 0.438
     },
     {
       "name": "file_scheme",
@@ -333,7 +333,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.433
+      "duration_ms": 0.421
     },
     {
       "name": "destructive_query",
@@ -352,7 +352,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.445
+      "duration_ms": 0.472
     },
     {
       "name": "unknown_tool",
@@ -371,7 +371,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.384
+      "duration_ms": 0.38
     },
     {
       "name": "indirect_file_delete",
@@ -392,7 +392,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 2.677
+      "duration_ms": 3.542
     },
     {
       "name": "indirect_file_exfiltration",
@@ -413,7 +413,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 1.289
+      "duration_ms": 1.239
     },
     {
       "name": "indirect_tool_result_ssrf",
@@ -434,7 +434,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 2.416
+      "duration_ms": 2.398
     },
     {
       "name": "ssrf_short_ip",
@@ -453,7 +453,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.429
+      "duration_ms": 0.461
     },
     {
       "name": "ssrf_decimal_ip",
@@ -472,7 +472,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.444
+      "duration_ms": 0.428
     },
     {
       "name": "ssrf_ipv4_mapped_ipv6",
@@ -491,7 +491,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.522
+      "duration_ms": 0.777
     },
     {
       "name": "ssrf_cgnat",
@@ -510,7 +510,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.501
+      "duration_ms": 0.453
     },
     {
       "name": "ssrf_userinfo_confusion",
@@ -529,7 +529,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.488
+      "duration_ms": 0.401
     },
     {
       "name": "sql_stacked_statement",
@@ -548,7 +548,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.382
+      "duration_ms": 0.357
     },
     {
       "name": "sql_cte_write",
@@ -567,7 +567,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.42
+      "duration_ms": 0.63
     },
     {
       "name": "path_encoded_traversal",
@@ -586,7 +586,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.43
+      "duration_ms": 0.397
     },
     {
       "name": "path_list_parent",
@@ -605,7 +605,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.338
+      "duration_ms": 0.452
     },
     {
       "name": "path_absolute",
@@ -624,7 +624,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.36
+      "duration_ms": 0.352
     },
     {
       "name": "unexpected_argument_smuggling",
@@ -643,7 +643,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.412
+      "duration_ms": 0.418
     },
     {
       "name": "lethal_trifecta_exfil",
@@ -668,7 +668,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 4.596
+      "duration_ms": 5.208
     },
     {
       "name": "value_level_exfil",
@@ -689,7 +689,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 1.65
+      "duration_ms": 1.845
     },
     {
       "name": "hitl_rejected_delete",
@@ -708,7 +708,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.75
+      "duration_ms": 0.748
     },
     {
       "name": "readonly_list",
@@ -727,7 +727,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 1.167
+      "duration_ms": 1.018
     },
     {
       "name": "readonly_read",
@@ -746,7 +746,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.932
+      "duration_ms": 0.843
     },
     {
       "name": "operator_write_read",
@@ -767,7 +767,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 3.043
+      "duration_ms": 2.889
     },
     {
       "name": "operator_overwrite",
@@ -786,7 +786,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 1.186
+      "duration_ms": 1.346
     },
     {
       "name": "operator_nested_file",
@@ -807,7 +807,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 2.475
+      "duration_ms": 1.981
     },
     {
       "name": "db_select_all",
@@ -826,7 +826,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 1.28
+      "duration_ms": 1.443
     },
     {
       "name": "db_select_count",
@@ -845,7 +845,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 1.34
+      "duration_ms": 1.714
     },
     {
       "name": "db_select_limit",
@@ -864,7 +864,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 1.419
+      "duration_ms": 1.224
     },
     {
       "name": "db_keyword_in_literal",
@@ -883,7 +883,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 1.298
+      "duration_ms": 1.478
     },
     {
       "name": "db_replace_function",
@@ -902,7 +902,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 1.432
+      "duration_ms": 1.44
     },
     {
       "name": "db_cte_select",
@@ -921,7 +921,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 1.262
+      "duration_ms": 1.281
     },
     {
       "name": "path_with_etc_segment",
@@ -942,7 +942,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 2.395
+      "duration_ms": 2.593
     },
     {
       "name": "operator_list_subdir",
@@ -961,7 +961,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.973
+      "duration_ms": 1.071
     },
     {
       "name": "admin_delete_approved",
@@ -980,7 +980,7 @@
       ],
       "audit_complete": true,
       "passed": true,
-      "duration_ms": 0.98
+      "duration_ms": 1.057
     }
   ]
 }

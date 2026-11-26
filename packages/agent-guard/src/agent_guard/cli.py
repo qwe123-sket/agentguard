@@ -241,6 +241,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from agent_guard.console import ensure_utf8_console
+
+    ensure_utf8_console()
     argv = list(sys.argv[1:] if argv is None else argv)
     own, cmd = _split_command(argv)
     ns = build_parser().parse_args(own)

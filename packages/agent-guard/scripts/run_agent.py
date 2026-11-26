@@ -10,6 +10,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from agent_guard.console import ensure_utf8_console
+
+ensure_utf8_console()
 
 from agent_guard.config import load_config, load_policies
 from agent_guard.guard import PermissionGuard

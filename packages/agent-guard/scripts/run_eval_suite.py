@@ -9,6 +9,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from agent_guard.console import ensure_utf8_console
+
+ensure_utf8_console()
 
 from agent_guard.eval import run_eval_suite, write_markdown_report, write_report
 

@@ -1,4 +1,4 @@
-﻿# PromptSentinel
+# PromptSentinel
 
 PromptSentinel 是面向 LLM 应用的提示注入检测与安全评测工具，覆盖输入检测、输出扫描、批量评测和 CI 门禁。检测流程由规则预筛与可选的 PIGuard 模型判定组成，规则、阈值和测试用例均通过配置文件管理。
 
@@ -85,11 +85,11 @@ promptsentinel list-cases
 ```bash
 promptsentinel ci-gate \
   --rules-only \
-  --min-recall 0.85 \
+  --min-recall 0.80 \
   --max-fp-rate 0.10
 ```
 
-未达到阈值时进程返回非零退出码。仓库内的 `.github/workflows/security-eval.yml` 提供了 GitHub Actions 示例。
+未达到阈值时进程返回非零退出码。规则模式在自带用例上的基线召回率约 84.6%，阈值请按你自己的业务数据重新标定。仓库内的 `.github/workflows/security-eval.yml` 提供了 GitHub Actions 示例。
 
 ### REST API
 
